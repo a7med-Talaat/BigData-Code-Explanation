@@ -3,7 +3,9 @@
 let currentFileId = window.CODE_FILES[0].id;
 let currentLang = localStorage.getItem("cg_lang") || "both";
 let currentTheme = localStorage.getItem("cg_theme") || "dark";
-let wrapCode = localStorage.getItem("cg_wrap") === "1" || (localStorage.getItem("cg_wrap") === null && window.innerWidth < 760);
+let wrapCode =
+  localStorage.getItem("cg_wrap") === "1" ||
+  (localStorage.getItem("cg_wrap") === null && (Math.min(window.innerWidth, screen.width || 9999) < 900));
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", currentTheme);
@@ -191,8 +193,8 @@ function renderBottomNav() {
   const next = idx < window.CODE_FILES.length - 1 ? window.CODE_FILES[idx + 1] : null;
 
   document.getElementById("nav-bottom").innerHTML = `
-    <div>${prev ? `<button type="button" class="btn" onclick="selectFile('${prev.id}')">← ${escapeHtml(prev.name)}</button>` : ""}</div>
-    <div>${next ? `<button type="button" class="btn" onclick="selectFile('${next.id}')">${escapeHtml(next.name)} →</button>` : ""}</div>
+    <div style="min-width:0;">${prev ? `<button type="button" class="btn" onclick="selectFile('${prev.id}')">← ${escapeHtml(prev.name)}</button>` : ""}</div>
+    <div style="min-width:0;">${next ? `<button type="button" class="btn" onclick="selectFile('${next.id}')">${escapeHtml(next.name)} →</button>` : ""}</div>
   `;
 }
 

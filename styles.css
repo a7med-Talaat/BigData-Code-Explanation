@@ -45,7 +45,8 @@ html[data-theme="light"] {
 
 html {
   width: 100%;
-  overflow-x: hidden;
+  max-width: 100vw;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -53,10 +54,12 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow-x: hidden;
+  max-width: 100vw;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -136,11 +139,10 @@ body {
 .controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.4rem;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 @media (min-width: 680px) {
@@ -544,34 +546,46 @@ body {
 }
 
 .code-line {
-  display: flex;
-  gap: 0.65rem;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.55rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   line-height: 1.55;
   color: var(--code-text);
+  min-width: 0;
+}
+
+.code-line > span:last-child {
   white-space: pre;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
   .code-line {
-    font-size: 0.82rem;
-    gap: 0.8rem;
+    font-size: 0.84rem;
+    grid-template-columns: 2.3rem minmax(0, 1fr);
+    gap: 0.75rem;
   }
 }
 
-/* Mobile Wrap Mode */
-body.wrap-code .code-line {
+/* Mobile Wrap Mode — wraps even long URLs & identifiers cleanly */
+body.wrap-code .code-wrap {
+  overflow-x: hidden;
+}
+
+body.wrap-code .code-line > span:last-child {
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .ln {
   color: #64748b;
   user-select: none;
-  min-width: 1.9rem;
   text-align: right;
-  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding-top: 0.08rem;
 }
 
 .kw { color: #c084fc; font-weight: 600; }
@@ -593,8 +607,9 @@ body.wrap-code .code-line {
 /* Bottom prev/next file buttons */
 .nav-bottom {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.6rem;
+  width: 100%;
 }
 
 .nav-bottom .btn {
