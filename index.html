@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080f1d" />
   <title>Smart Energy — Line-by-Line Code Guide (EN / AR)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,26 +12,30 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-logo">SE</div>
-        <div>
+        <div class="brand-text">
           <div class="brand-title">Smart Energy Code Guide</div>
-          <div class="brand-sub">Simple line-by-line explanations · شرح مبسط سطر بسطر</div>
+          <div class="brand-sub">Line-by-line explanations · شرح مبسط سطر بسطر</div>
         </div>
       </div>
 
       <div class="controls">
         <div class="seg" role="group" aria-label="Language">
-          <button type="button" class="btn" id="lang-en" onclick="setLang('en')">English</button>
-          <button type="button" class="btn" id="lang-ar" onclick="setLang('ar')">العربية</button>
+          <button type="button" class="btn" id="lang-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="btn" id="lang-ar" onclick="setLang('ar')">عربي</button>
           <button type="button" class="btn" id="lang-both" onclick="setLang('both')">Both</button>
         </div>
-        <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()">☀ Light</button>
+        <button type="button" class="btn" id="wrap-btn" onclick="toggleWrap()" title="Wrap long code lines">⇄ Wrap</button>
+        <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <aside class="sidebar">
-      <div class="sidebar-label">Python Files (5)</div>
+      <div class="sidebar-head">
+        <div class="sidebar-label">Python Files (5)</div>
+        <span class="swipe-hint">Swipe →</span>
+      </div>
       <div id="file-list" class="file-list"></div>
 
       <div class="search-wrap">
@@ -46,13 +51,15 @@
 
     <section class="content">
       <div id="file-hero" class="hero"></div>
-      <div id="sections-container" class="content" style="gap: 0.9rem;"></div>
+      <div id="sections-container" class="sections-list"></div>
       <div id="nav-bottom" class="nav-bottom"></div>
     </section>
   </main>
 
+  <button type="button" id="top-btn" class="top-btn hidden" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+
   <footer class="footer">
-    Smart Energy Grid Project · Simple Bilingual Code Guide (English &amp; العربية) · Works offline on Mobile &amp; PC
+    Smart Energy Grid Project · English &amp; العربية · Works offline on Mobile &amp; PC
   </footer>
 
   <script src="data.js"></script>

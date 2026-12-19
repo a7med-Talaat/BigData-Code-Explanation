@@ -3,10 +3,29 @@
 let currentFileId = window.CODE_FILES[0].id;
 let currentLang = localStorage.getItem("cg_lang") || "both";
 let currentTheme = localStorage.getItem("cg_theme") || "dark";
+let wrapCode = localStorage.getItem("cg_wrap") === "1" || (localStorage.getItem("cg_wrap") === null && window.innerWidth < 760);
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", currentTheme);
-  document.getElementById("theme-btn").textContent = currentTheme === "light" ? "🌙 Dark" : "☀ Light";
+  document.getElementById("theme-btn").textContent = currentTheme === "light" ? "🌙" : "☀";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", currentTheme === "light" ? "#f1f5f9" : "#080f1d");
+}
+
+function applyWrap() {
+  document.body.classList.toggle("wrap-code", wrapCode);
+  const btn = document.getElementById("wrap-btn");
+  if (btn) btn.classList.toggle("is-on", wrapCode);
+}
+
+function toggleWrap() {
+  wrapCode = !wrapCode;
+  localStorage.setItem("cg_wrap", wrapCode ? "1" : "0");
+  applyWrap();
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function toggleTheme() {
@@ -177,8 +196,14 @@ function renderBottomNav() {
   `;
 }
 
+// Show Back-to-Top button after scrolling down
+window.addEventListener("scroll", () => {
+  const btn = document.getElementById("top-btn");
+  if (btn) btn.classList.toggle("hidden", window.scrollY < 320);
+}, { passive: true });
+
 // Init
 applyTheme();
+applyWrap();
 setLang(currentLang);
-renderFileList();
 renderBottomNav();
